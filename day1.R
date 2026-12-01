@@ -1,11 +1,11 @@
 library(dplyr)
 
-idsContainers <- c(57, 57, 55, 57, 76, 78, 57, 45, 43, 78, 43, 76, 43, 78, 57, 45, 57, 76, 43, 43, 76)
+colnames(inputDay1) <- "ids"
 
-productMostCommonIds <- tibble(idsContainers) %>%
-  count(idsContainers, sort = TRUE) %>%
+productMostCommonIds <- tibble(ids = inputDay1) %>%
+  count(ids, sort = TRUE) %>%
   slice(1:3) %>%
-  pull(idsContainers) %>%
+  pull(ids) %>%
   prod()
 
 productMostCommonIds
