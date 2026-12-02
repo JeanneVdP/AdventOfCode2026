@@ -51,13 +51,12 @@ calculateTotalDistance(inputDay2[1])
 ##########
 # part 2 #
 ##########
-testOfElves <- paste("r", "rybryb", sep = "")
 
+# dit kan ongetwijfeld simpeler allemaal
 orderOfElvesTest <- as.vector(str_split_fixed(inputDay2, pattern = "", n = nchar(inputDay2)))
 
 nUniqueColours <- length(colourLetters)
 colourOrderToSortWith <- distanceMatrix[, "r" ] # take Red as starting point
-
 
 for (i in 1:nUniqueColours) {
   
@@ -67,7 +66,7 @@ for (i in 1:nUniqueColours) {
 orderOfElvesTest <- sort(orderOfElvesTest, decreasing = TRUE)
 
 for (i in 1:length(colourLetters)) {
-  orderOfElvesTest <- gsub(i, row.names(distanceMatrix)[i], orderOfElvesTest)
+  orderOfElvesTest <- gsub(i, row.names(distanceMatrix)[i], orderOfElvesTest) # dit werkt wel, maar gebruikt eigenlijk niet de juiste letters
 }
 
 orderOfElvesTest <- paste(orderOfElvesTest, collapse="")
