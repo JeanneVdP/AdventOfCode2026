@@ -52,7 +52,7 @@ calculateTotalDistance(inputDay2[1])
 # part 2 #
 ##########
 
-# dit kan ongetwijfeld simpeler allemaal
+# dit kan ongetwijfeld simpeler allemaal (waarschijnlijk iets met match + order)
 orderOfElvesTest <- as.vector(str_split_fixed(inputDay2, pattern = "", n = nchar(inputDay2)))
 
 nUniqueColours <- length(colourLetters)
