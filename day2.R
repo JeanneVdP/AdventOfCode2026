@@ -20,26 +20,32 @@ distancesFromB <- c("r" = 2, "o" = 3, "y" = 4, "g" = 5, "b" = 6, "v" = 1)
 distancesFromV <- c("r" = 1, "o" = 2, "y" = 3, "g" = 4, "b" = 5, "v" = 6)
 
 distanceMatrix <- data.frame(distancesFromR, distancesFromO, distancesFromY, distancesFromG, distancesFromB, distancesFromV)
-colnames(distanceMatrix) <- c("r", "o", "y", "g", "b", "v")
+colourLetters <- c("r", "o", "y", "g", "b", "v")
+colnames(distanceMatrix) <- colourLetters
 
-calculatedDistances <- 0
-
-amountOfCheckpoints <- nchar(inputDay2[1])
-for (checkpointPosition in 1:amountOfCheckpoints) {
-  currentCheckpoint <- substr(inputDay2, checkpointPosition, checkpointPosition)
+calculateTotalDistance <- function(x) {
   
-  nextPosition <- checkpointPosition + 1
-  nextCheckpoint <- substr(inputDay2, nextPosition, nextPosition)
+  amountOfCheckpoints <- nchar(x)
+  calculatedDistances <- 0
   
-  if (nextPosition > amountOfCheckpoints){
-    break
+  for (checkpointPosition in 1:amountOfCheckpoints) {
+    currentCheckpoint <- substr(x, checkpointPosition, checkpointPosition)
+    
+    nextPosition <- checkpointPosition + 1
+    nextCheckpoint <- substr(x, nextPosition, nextPosition)
+    
+    if (nextPosition > amountOfCheckpoints){
+      break
+    }
+    
+    distanceToTravel <- distanceMatrix[nextCheckpoint, currentCheckpoint]
+    calculatedDistances <- calculatedDistances + distanceToTravel
   }
   
-  distanceToTravel <- distanceMatrix[nextCheckpoint, currentCheckpoint]
-  calculatedDistances <- calculatedDistances + distanceToTravel
+  return(calculatedDistances)
 }
 
-calculatedDistances
+calculateTotalDistance(inputDay2[1])
 
 
 ##########
@@ -47,13 +53,19 @@ calculatedDistances
 ##########
 
 #TODO: later met input doen
-testOfElves <- paste("r", "roygbvroygbvroygbv", sep = "")
+#testOfElves <- paste("r", "roygbvroygbvroygbv", sep = "")
 
-str_rank(testOfElves)
+#orderOfElvesTest <- as.vector(str_split_fixed(testOfElves, pattern = "", n = nchar(testOfElves)))
 
-# welk sorteeralgoritme nabouwen? volgordelijk
-# 1) grootste afstand van r: gebruik which.max op row distanceMatrix[ , "r"] (jammer dat je hier niet de rownames bij hebt)
-# 2) herarrangeren zo lang er nog iets is met de grooste afstand 6
-# 3) als r op is, zoek in matrix naar volgende grootste afstand: r -> v
-# 4) zoek dan naar volgende grooste afstand: v -> v 
+for (i in 1:length(colourLetters)) {
+  orderOfElvesTest <- gsub(colourLetters[i], i, orderOfElvesTest)
+}
 
+orderOfElvesTest <- sort(orderOfElvesTest)
+
+for (i in 1:length(colourLetters)) {
+  orderOfElvesTest <- gsub(i, colourLetters[i], orderOfElvesTest)
+}
+
+orderOfElvesTest <- paste(orderOfElvesTest, collapse="")
+calculateTotalDistance(orderOfElvesTest[1])
