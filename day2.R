@@ -1,4 +1,9 @@
-library(dplyr)
+if(!require("stringr")) {
+  install.packages("stringr")
+}
+
+library(stringr)
+
 ##########
 # part 1 #
 ##########
@@ -40,3 +45,15 @@ calculatedDistances
 ##########
 # part 2 #
 ##########
+
+#TODO: later met input doen
+testOfElves <- paste("r", "roygbvroygbvroygbv", sep = "")
+
+str_rank(testOfElves)
+
+# welk sorteeralgoritme nabouwen? volgordelijk
+# 1) grootste afstand van r: gebruik which.max op row distanceMatrix[ , "r"] (jammer dat je hier niet de rownames bij hebt)
+# 2) herarrangeren zo lang er nog iets is met de grooste afstand 6
+# 3) als r op is, zoek in matrix naar volgende grootste afstand: r -> v
+# 4) zoek dan naar volgende grooste afstand: v -> v 
+

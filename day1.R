@@ -1,3 +1,8 @@
+if(!require("dplyr")) {
+  install.packages("dplyr")
+}
+
+
 library(dplyr)
 
 inputDay1 <- tibble(ids = read.delim("inputDay1.txt"))
