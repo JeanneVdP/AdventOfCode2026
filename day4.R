@@ -22,6 +22,7 @@ testinput_separate_chars <- sapply(testinput, strsplit, split = "")
     return(length(unique(testinput_separate_chars[[i]])))
   }
   
+  letter_index <- which(testinput_separate_chars[[3]] %in% letters)
   # to do: in feite checken hoe vaak ? (ongeacht de lengte) voorkomt tussen
   # 2 opeenvolgende letters
   
