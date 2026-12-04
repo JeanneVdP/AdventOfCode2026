@@ -13,20 +13,17 @@ testinput_separate_chars <- sapply(testinput, strsplit, split = "")
 
 
 # work in progress
-for (i in 1:length(testinput_separate_chars) {
-  barcode <- testinput_separate_chars[[i]]
+#for (i in 1:length(testinput_separate_chars) {
+
+# testen met situatie 3
+  barcode <- testinput_separate_chars[[3]]
   
   if (all(barcode != "?")) {
-    return(length(unique(testinput_separate_chars[[i]]))) #unique(foo)
+    return(length(unique(testinput_separate_chars[[i]])))
   }
   
-  length_barcode <- length(barcode)
-  correctedbarcode <- ""
+  # to do: in feite checken hoe vaak ? (ongeacht de lengte) voorkomt tussen
+  # 2 opeenvolgende letters
   
-  known_letters <- which(barcode != "?")
-  
-  pattern_barcode <- vector()
-  
-  
-  
-}
+
+#}
