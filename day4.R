@@ -16,28 +16,37 @@ testinput_separate_chars <- sapply(testinput, strsplit, split = "")
 
 rainbow_letters <- c("r", "o", "y", "g", "b", "v")
 
-# work in progress
-#for (i in 1:length(testinput_separate_chars) {
+restored_barcodes_list <- list()
 
-# testen met situatie 3
-  barcode <- testinput_separate_chars[[3]]
+# work in progress
+for (i in 1:length(testinput_separate_chars)) {
+  
+  
+  barcode <- testinput_separate_chars[[i]]
   
   if (all(barcode != "?")) {
-    return(length(unique(testinput_separate_chars[[i]])))
+    restored_barcodes_list <- append(restored_barcodes_list, unique(testinput_separate_chars[[i]]))
+    next
+    #return(length(unique(testinput_separate_chars[[i]])))
   }
   
-  letter_index <- which(testinput_separate_chars[[3]] %in% letters)
+  if (all(barcode == "?")) {
+    restored_barcodes_list <- append(restored_barcodes_list, sample(rainbow_letters, size = 1))
+    next
+  }
+  
+  letter_index <- which(testinput_separate_chars[[i]] %in% letters)
   n_letters <- length(letter_index)
   
   restored_barcode <- vector()
   
   for (j in 1:n_letters) {
     
-    browser()
+    #browser()
     current_letter <- barcode[letter_index[j]]
+    restored_barcode <- c(restored_barcode, current_letter)
     
     if (j == n_letters) {
-      restored_barcode <- c(restored_barcode, current_letter)
       break
     }
     
@@ -45,12 +54,8 @@ rainbow_letters <- c("r", "o", "y", "g", "b", "v")
     if (next_character == "?") {
       restored_barcode <- c(restored_barcode, sample(rainbow_letters, size = 1))
     }
+    
+    restored_barcodes_list <- append(restored_barcodes_list, restored_barcode)
   }
   
-  # to do: in feite checken hoe vaak ? (ongeacht de lengte) voorkomt tussen
-  # 2 opeenvolgende letters
-  
-  #barcode_letters <- barcode[letter_index]
-  # if bla & bla dan barcode_letters <- c(barcode_letters, een willekeurige regenboogletter)
-  # aan het eind: return length(barcode_letters)
-#}
+}
