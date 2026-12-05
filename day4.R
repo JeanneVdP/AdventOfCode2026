@@ -33,9 +33,8 @@ rainbow_letters <- c("r", "o", "y", "g", "b", "v")
   
   for (j in 1:n_letters) {
     
-    #browser()
+    browser()
     current_letter <- barcode[letter_index[j]]
-    restored_barcode <- c(restored_barcode, current_letter)
     
     if (j == n_letters) {
       restored_barcode <- c(restored_barcode, current_letter)
