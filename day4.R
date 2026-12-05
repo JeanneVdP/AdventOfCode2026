@@ -27,9 +27,9 @@ for (i in 1:length(testinput_separate_chars)) {
   barcode <- testinput_separate_chars[[i]]
   
   if (all(barcode != "?")) {
-    restored_barcodes_list <- append(restored_barcodes_list, unique(testinput_separate_chars[[i]]))
+    restored_barcodes_list <- append(restored_barcodes_list, unique(barcode))
     next
-    #return(length(unique(testinput_separate_chars[[i]])))
+    #return(length(unique(barcode)))
   }
   
   if (all(barcode == "?")) {
@@ -37,7 +37,7 @@ for (i in 1:length(testinput_separate_chars)) {
     next
   }
   
-  letter_index <- which(testinput_separate_chars[[i]] %in% letters)
+  letter_index <- which(barcode %in% letters)
   n_letters <- length(letter_index)
   
   restored_barcode <- vector()
