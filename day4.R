@@ -14,17 +14,19 @@ testinput <- list("rgbrgbrgbr", #3 (replace 0) -->
                   "?o", #1
                   "v?")  #1
 
-testinput_separate_chars <- sapply(testinput, strsplit, split = "")
+inputDay4 <- readLines("inputDay4.txt")
+
+input_separate_chars <- sapply(inputDay4, strsplit, split = "")
 
 rainbow_letters <- c("r", "o", "y", "g", "b", "v")
 
 restored_barcodes_list <- list()
 
 # work in progress
-for (i in 1:length(testinput_separate_chars)) {
+for (i in 1:length(input_separate_chars)) {
   
   
-  barcode <- testinput_separate_chars[[i]]
+  barcode <- input_separate_chars[[i]]
   
   if (all(barcode != "?")) {
     restored_barcodes_list <- append(restored_barcodes_list, unique(barcode))
