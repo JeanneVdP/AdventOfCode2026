@@ -42,6 +42,8 @@ for (i in 1:length(testinput_separate_chars)) {
   
   restored_barcode <- vector()
   
+  #if (i == 7) browser()
+  
   for (j in 1:n_letters) {
     
     #browser()
@@ -49,6 +51,7 @@ for (i in 1:length(testinput_separate_chars)) {
     restored_barcode <- c(restored_barcode, current_letter)
     
     if (j == n_letters) {
+      restored_barcodes_list <- append(restored_barcodes_list, restored_barcode)
       break
     }
     
@@ -57,7 +60,6 @@ for (i in 1:length(testinput_separate_chars)) {
       restored_barcode <- c(restored_barcode, sample(rainbow_letters, size = 1))
     }
     
-    restored_barcodes_list <- append(restored_barcodes_list, restored_barcode)
   }
   
 }
