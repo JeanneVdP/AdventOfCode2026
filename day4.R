@@ -6,11 +6,13 @@ rm(list = ls())
 set.seed(10)
 
 testinput <- list("rgbrgbrgbr", #3 (replace 0) --> 
-               "?rv", #2 (replace 0)
-               "o??v???y",  #5 (replace 2 -> 3 + 2)
-               "??bg?v??", #4 (replace 1 -> 3 + 1)
-               "??b?????", #1 (replace 0 -> 1)
-               "???") #1 (replace 1)
+                  "?rv", #2 (replace 0)
+                  "o??v???y",  #5 (replace 2 -> 3 + 2)
+                  "??bg?v??", #4 (replace 1 -> 3 + 1)
+                  "??b?????", #1 (replace 0 -> 1)
+                  "???", #1 (replace 1)
+                  "?o", #1
+                  "v?")  #1
 
 testinput_separate_chars <- sapply(testinput, strsplit, split = "")
 
