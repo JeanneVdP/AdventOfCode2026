@@ -14,7 +14,7 @@ library(stringr)
 # part 1 #
 ##########
 
-forestInput <- as.matrix(read.delim("inputDay3.txt"))
+forestInput <- as.matrix(read.delim("inputDay3.txt")) 
 
 # liever dit hebben:
 testInput <- rbind("#...#",".....",".....",".....","#...#")
