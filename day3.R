@@ -30,10 +30,30 @@ amountOfSquares <- 0
 locationsTreesColumns <- vector()
 locationsTreesRows <- vector()
 
-for (i in 1:ncol(testMatrix)) {
+width_grid <- ncol(testMatrix)
+
+for (i in 1:width_grid) {
   locationsTreesColumns <- c(locationsTreesColumns, which(testMatrix[, i] == "#"))
   locationsTreesRows <- c(locationsTreesRows, which(testMatrix[i, ] == "#"))
   #....
   #... TODO
+  
+  amount_of_x_coordinates <- length(locationsTreesRows)
+  
+  for (x in 1:amount_of_x_coordinates) {
+    if (x == amount_of_x_coordinates) break
+    
+    current_x_coordinate <- locationsTreesRows[x]
+    next_x_coordinate <- locationsTreesRows[x + 1]
+    
+    distance_x <- next_coordinate - current_coordinate
+    
+    y_coordinate_1 <- testMatrix[] # rij i + distance_x, col current_x_coordinate
+    y_coordinate_2 <- testMatrix[] # rij i + distance_x, col next_x_coordinate
+    
+    if (y_coordinate_1 == "#" && y_coordinate_2 == "#"){
+      # dan ben je een vierkant
+    }
+  }
 }
 
