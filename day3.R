@@ -32,27 +32,35 @@ locationsTreesRows <- vector()
 
 width_grid <- ncol(testMatrix)
 
+amount_of_squares <- 0
+
 for (i in 1:width_grid) {
-  locationsTreesColumns <- c(locationsTreesColumns, which(testMatrix[, i] == "#"))
-  locationsTreesRows <- c(locationsTreesRows, which(testMatrix[i, ] == "#"))
-  #....
-  #... TODO
+  # locationsTreesColumns <- c(locationsTreesColumns, which(testMatrix[, i] == "#"))
+  
+  #first try to work row-based
+  locationsTreesRows <-  which(testMatrix[i, ] == "#")
   
   amount_of_x_coordinates <- length(locationsTreesRows)
+  
+  browser()
+  if (amount_of_x_coordinates < 2) next
   
   for (x in 1:amount_of_x_coordinates) {
     if (x == amount_of_x_coordinates) break
     
-    current_x_coordinate <- locationsTreesRows[x]
+    current_x_coordinate <- locationsTreesRows[x]n
     next_x_coordinate <- locationsTreesRows[x + 1]
     
-    distance_x <- next_coordinate - current_coordinate
+    distance_x <- next_x_coordinate - current_x_coordinate
     
-    y_coordinate_1 <- testMatrix[] # rij i + distance_x, col current_x_coordinate
-    y_coordinate_2 <- testMatrix[] # rij i + distance_x, col next_x_coordinate
+    #browser()
+    #TODO: uitbreiden met nog een geneste loop om elke positie met alle
+    #volgende posities te kunnen vergelijken
+    y_coordinate_1 <- testMatrix[i + distance_x, current_x_coordinate] # rij i + distance_x, col current_x_coordinate
+    y_coordinate_2 <- testMatrix[i + distance_x, next_x_coordinate] # rij i + distance_x, col next_x_coordinate
     
     if (y_coordinate_1 == "#" && y_coordinate_2 == "#"){
-      # dan ben je een vierkant
+      amount_of_squares <- amount_of_squares + 1
     }
   }
 }
